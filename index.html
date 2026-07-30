@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#082b58" />
+  <meta name="description" content="MantTrack IA - Gestión inteligente del mantenimiento" />
+  <title>MantTrack IA</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <section id="loginScreen" class="login-screen">
+    <div class="login-panel">
+      <div class="brand brand-login">
+        <div class="brand-mark" aria-hidden="true">⚙</div>
+        <div>
+          <h1>MantTrack <span>IA</span></h1>
+          <p>Gestión inteligente del mantenimiento</p>
+        </div>
+      </div>
+      <div class="login-copy">
+        <span class="eyebrow">PROTOTIPO FUNCIONAL</span>
+        <h2>Transforma una falla detectada en una acción trazable.</h2>
+        <p>Registra incidencias desde terreno, analiza su criticidad y genera automáticamente una orden de trabajo.</p>
+      </div>
+      <form id="loginForm" class="login-form">
+        <label>Correo
+          <input id="loginEmail" type="email" value="supervisor@manttrack.cl" required />
+        </label>
+        <label>Contraseña
+          <input id="loginPassword" type="password" value="demo123" required />
+        </label>
+        <button class="btn btn-primary btn-block" type="submit">Ingresar</button>
+        <div class="demo-users">
+          <p>Ingreso rápido:</p>
+          <button type="button" class="demo-btn" data-email="operador@manttrack.cl">Operador</button>
+          <button type="button" class="demo-btn" data-email="tecnico@manttrack.cl">Técnico</button>
+          <button type="button" class="demo-btn" data-email="supervisor@manttrack.cl">Supervisor</button>
+        </div>
+      </form>
+      <p class="login-note">Datos del prototipo almacenados solo en este navegador.</p>
+    </div>
+    <div class="login-visual" aria-hidden="true">
+      <div class="visual-orbit orbit-a"></div>
+      <div class="visual-orbit orbit-b"></div>
+      <div class="visual-card visual-card-main">
+        <span class="mini-label">ANÁLISIS DE CRITICIDAD</span>
+        <strong>Falla crítica detectada</strong>
+        <div class="progress-line"><span></span></div>
+        <small>Orden de trabajo generada automáticamente</small>
+      </div>
+      <div class="visual-card visual-card-kpi"><strong>94%</strong><span>Trazabilidad</span></div>
+      <div class="visual-card visual-card-ot"><strong>OT-042</strong><span>Asignada</span></div>
+    </div>
+  </section>
+
+  <div id="appShell" class="app-shell hidden">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">⚙</div>
+        <div><h1>MantTrack <span>IA</span></h1><p>Mantenimiento inteligente</p></div>
+      </div>
+      <nav class="nav" aria-label="Navegación principal">
+        <button class="nav-item active" data-page="dashboard"><span>▦</span>Dashboard</button>
+        <button class="nav-item" data-page="report"><span>＋</span>Reportar falla</button>
+        <button class="nav-item" data-page="workorders"><span>▤</span>Órdenes de trabajo</button>
+        <button class="nav-item" data-page="assets"><span>⚙</span>Equipos</button>
+        <button class="nav-item" data-page="history"><span>↺</span>Historial</button>
+        <button class="nav-item" data-page="data"><span>⇩</span>Datos y respaldo</button>
+      </nav>
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="avatar" id="sidebarAvatar">PF</div>
+          <div><strong id="sidebarUser">Usuario</strong><span id="sidebarRole">Rol</span></div>
+        </div>
+        <button id="logoutBtn" class="link-btn">Cerrar sesión</button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button id="menuBtn" class="icon-btn menu-btn" aria-label="Abrir menú">☰</button>
+        <div>
+          <p class="eyebrow" id="pageEyebrow">VISIÓN GENERAL</p>
+          <h2 id="pageTitle">Dashboard</h2>
+        </div>
+        <div class="topbar-actions">
+          <button id="seedBtn" class="btn btn-soft">Restablecer demo</button>
+          <button class="icon-btn" aria-label="Notificaciones">🔔<span class="notification-dot"></span></button>
+        </div>
+      </header>
+
+      <section id="page-dashboard" class="page active"></section>
+      <section id="page-report" class="page"></section>
+      <section id="page-workorders" class="page"></section>
+      <section id="page-assets" class="page"></section>
+      <section id="page-history" class="page"></section>
+      <section id="page-data" class="page"></section>
+    </main>
+  </div>
+
+  <dialog id="modal" class="modal">
+    <div class="modal-head"><h3 id="modalTitle">Detalle</h3><button id="modalClose" class="icon-btn" aria-label="Cerrar">✕</button></div>
+    <div id="modalBody" class="modal-body"></div>
+  </dialog>
+
+  <video id="qrVideo" class="hidden" playsinline></video>
+  <script src="app.js"></script>
+</body>
+</html>
